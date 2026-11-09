@@ -1,68 +1,13 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-
-const goToLogin = () => {
-  router.push('/login')
-}
+import { computed } from 'vue'
+import { useRouter,RouterLink } from 'vue-router'
+import { clearSession,currentUser } from '../lib/api'
+const router=useRouter();const user=computed(()=>currentUser())
+function logout(){clearSession();router.push('/')}
 </script>
-
 <template>
-  <nav class="border-b border-gray-200 bg-white">
-
-    <div
-      class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
-    >
-
-      <div class="flex items-center gap-3">
-
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 font-bold text-white"
-        >
-          ER
-        </div>
-
-        <div>
-          <h1 class="font-bold text-gray-900">
-            Equipment Rental
-          </h1>
-
-          <p class="text-xs text-gray-500">
-            Management Platform
-          </p>
-        </div>
-
-      </div>
-
-      <div class="flex items-center gap-6">
-
-        <a class="cursor-pointer text-sm font-medium text-gray-600">
-          Home
-        </a>
-
-        <a class="cursor-pointer text-sm font-medium text-gray-600">
-          Equipment
-        </a>
-
-        <a class="cursor-pointer text-sm font-medium text-gray-600">
-          About
-        </a>
-
-        <a class="cursor-pointer text-sm font-medium text-gray-600">
-          Contact
-        </a>
-
-        <button
-          @click="goToLogin"
-          class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
-        >
-          Sign In
-        </button>
-
-      </div>
-
-    </div>
-
-  </nav>
+<nav class="site-nav"><div class="nav-inner">
+ <RouterLink to="/" class="brand"><span class="brand-mark">ER</span><span><b>Equipment Rental</b><small>Management Platform</small></span></RouterLink>
+ <div class="nav-links"><RouterLink to="/">Home</RouterLink><RouterLink to="/equipment">Equipment</RouterLink><RouterLink v-if="user" to="/dashboard">Dashboard</RouterLink><RouterLink v-if="!user" to="/login" class="nav-cta">Sign In</RouterLink><button v-else class="nav-cta" @click="logout">Sign out</button></div>
+</div></nav>
 </template>

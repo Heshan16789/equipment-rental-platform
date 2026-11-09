@@ -30,6 +30,7 @@ backend/target/
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # OS
 Thumbs.db
