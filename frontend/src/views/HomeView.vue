@@ -1,5 +1,17 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import Navbar from '../components/Navbar.vue'
+import api from '../services/api'
+
+interface Equipment {
+  id: number
+  name: string
+  description: string
+  pricePerDay: number
+  category: string
+  imageUrl: string | null
+  available: boolean
+}
 
 const categories = [
   { name: 'Construction', icon: '🏗️', count: '24+ Items' },
@@ -8,32 +20,21 @@ const categories = [
   { name: 'Landscaping', icon: '🌿', count: '15+ Items' },
 ]
 
-const featuredEquipment = [
-  {
-    id: 1,
-    name: 'Mini Excavator',
-    category: 'Construction',
-    price: 120,
-    image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 2,
-    name: 'Power Generator',
-    category: 'Power Equipment',
-    price: 45,
-    image:
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 3,
-    name: 'Professional Drill',
-    category: 'Power Tools',
-    price: 25,
-    image:
-      'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
-  },
-]
+const featuredEquipment = ref<Equipment[]>([])
+const loading = ref(true)
+const error = ref('')
+
+onMounted(async () => {
+  try {
+    const response = await api.get<Equipment[]>('/api/equipment')
+    featuredEquipment.value = response.data.slice(0, 3)
+  } catch (err) {
+    error.value = 'Unable to load equipment. Please try again later.'
+    console.error('Equipment loading error:', err)
+  } finally {
+    loading.value = false
+  }
+})
 </script>
 
 <template>
